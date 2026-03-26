@@ -1,0 +1,18 @@
+Config { 
+    font = "xft:JetBrainsMono Nerd Font:size=10:bold:antialias=true"
+    , additionalFonts = ["xft:Font Awesome 6 Free Solid:size=10"]
+    , bgColor = "#282a36"
+    , fgColor = "#f8f8f2"
+    , position = Top
+    , commands = [ 
+          Run StdinReader
+        , Run Volume "default" "Master" ["-t", "<volume>%"] 10
+        , Run Cpu ["-t", "<fn=1></fn> CPU: <total>%"] 10
+        , Run Memory ["-t", "<fn=1></fn> RAM: <usedratio>%"] 10
+        , Run DiskU [("/", "<fn=1></fn> SSD: <usedp>%")] [] 20
+        , Run Date "<fn=1></fn> %d/%m %H:%M" "date" 10
+    ]
+    , sepChar = "%"
+    , alignSep = "}{"
+    , template = " %StdinReader% }{ <fc=#ffb86c><fn=1></fn> Vol: %default:Master%</fc> | <fc=#bd93f9>%cpu%</fc> | <fc=#ff79c6>%memory%</fc> | <fc=#8be9fd>%disku%</fc> | <fc=#f1fa8c>%date%</fc> "
+}
